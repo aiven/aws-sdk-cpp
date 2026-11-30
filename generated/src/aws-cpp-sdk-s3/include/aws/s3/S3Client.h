@@ -99,6 +99,14 @@ class AWS_S3_API S3Client : public Aws::Client::AWSXMLClient,
            std::shared_ptr<S3EndpointProviderBase> endpointProvider = nullptr,
            const Aws::S3::S3ClientConfiguration& clientConfiguration = Aws::S3::S3ClientConfiguration());
 
+  /**
+   * Initializes client to sign requests with the specified signer provider instead of the default S3 Express signer provider.
+   * Copy and move operations recreate the default signer provider, so a copy does not keep this one.
+   */
+  S3Client(const std::shared_ptr<Aws::Auth::AWSAuthSignerProvider>& authSignerProvider,
+           std::shared_ptr<S3EndpointProviderBase> endpointProvider = nullptr,
+           const Aws::S3::S3ClientConfiguration& clientConfiguration = Aws::S3::S3ClientConfiguration());
+
   /* Legacy constructors due deprecation */
   /**
    * Initializes client to use DefaultCredentialProviderChain, with default http client factory, and optional client config. If client

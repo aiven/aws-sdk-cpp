@@ -191,6 +191,15 @@ namespace Aws
             bool ShouldSignHeader(const Aws::String& header) const;
 
         protected:
+            /**
+            * Computes the SigV4 signature of a canonical request, for both header signing and presigning.
+            * Override it to obtain the signature elsewhere, for example from a separate signing service.
+            * An empty result fails the signing, and the request is not sent.
+            */
+            virtual Aws::String GenerateSignature(const Aws::String& canonicalRequestString, const Aws::String& dateValue,
+                    const Aws::String& simpleDate, const Aws::String& region, const Aws::String& serviceName,
+                    const Aws::Auth::AWSCredentials& credentials) const;
+
             virtual bool ServiceRequireUnsignedPayload(const Aws::String& serviceName) const;
             void UpdateUserAgentWithCredentialFeatures(Aws::Http::HttpRequest& request, const Aws::Auth::CredentialsResolutionContext& context) const;
             bool m_includeSha256HashHeader;
